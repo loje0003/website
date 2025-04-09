@@ -27,8 +27,8 @@ function StartSpil() {
   //Start timer -animation
   //Random position og random delay
   //Start fald -animationer på elementer
-  document.querySelector("#frikadelle1_container").classList.add("fald");
-  document.querySelector("#BMO1_container").classList.add("fald");
+  document.querySelector("#frikadelle1_container").classList.add("fald", "pos1");
+  document.querySelector("#BMO1_container").classList.add("fald", "pos2");
 
   //klik på frikadelle
   document.querySelector("#frikadelle1_sprite").addEventListener("mousedown", clickFrikadelle);
@@ -74,6 +74,7 @@ function frikadelleFaldkReset() {
   document.querySelector("#points").textContent = points;
   //vis element igen
   //ny random position
+  document.querySelector("#frikadelle1_container").classList.add("pos3");
   //genstart fald animation
   document.querySelector("#frikadelle1_container").classList.add("fald");
 }
@@ -95,6 +96,7 @@ function bmoReset() {
   document.querySelector("#BMO1_container").offsetLeft;
   //vis element igen
   //ny random position
+  document.querySelector("#BMO1_container").classList.add("pos1");
   //genstart fald animation
   document.querySelector("#BMO1_container").classList.add("fald");
 }
