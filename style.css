@@ -1,0 +1,179 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+
+#start {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-image: url(img/start_baggrund.svg);
+  background-size: cover;
+  display: none;
+}
+
+#regler {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-image: url(img/regler.svg);
+  background-size: cover;
+  display: none;
+}
+#game_background {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-image: url(img/start_baggrund.svg);
+  background-size: cover;
+}
+
+#game_over {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-image: url(img/tabt.svg);
+  background-size: cover;
+  display: none;
+}
+#level_complete {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-image: url(img/vundet.svg);
+  background-size: cover;
+  display: none;
+}
+
+#game_elements {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+}
+body {
+  overflow-x: hidden;
+}
+
+#game_ui {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+#score_board {
+  position: absolute;
+  bottom: 50%;
+  right: 2%;
+  aspect-ratio: 105/270;
+  width: 10%;
+  background-image: url(img/point.svg);
+  background-size: 100%;
+  background-repeat: no-repeat;
+}
+#points {
+  font-family: "Bebas Neue", sans-serif;
+  color: #1b1464;
+  font-size: x-large;
+  margin-top: 5.5%;
+  margin-left: 75%;
+}
+#life_board {
+  position: absolute;
+  bottom: 80%;
+  left: 95%;
+  aspect-ratio: 150/150;
+  width: 2%;
+  height: 10%;
+  background-image: url(img/liv.svg);
+  background-size: 100%;
+  background-repeat: no-repeat;
+}
+#liv {
+  font-family: "Bebas Neue", sans-serif;
+  color: #1b1464;
+  font-size: x-large;
+}
+
+#frikadelle1_container {
+  position: absolute;
+  bottom: 0%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+}
+#frikadelle1_sprite {
+  width: 10%;
+  height: 10%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-image: url(img/frikadelle.svg);
+}
+#BMO1_container {
+  position: absolute;
+  bottom: 0%;
+  left: 70%;
+  width: 100%;
+  height: 100%;
+}
+#BMO1_sprite {
+  width: 10%;
+  height: 10%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-image: url(img/BMO.svg);
+}
+
+.fald {
+  animation-name: fald_kf;
+  animation-duration: 3s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+
+  animation-fill-mode: both;
+}
+
+@keyframes fald_kf {
+  0% {
+  }
+
+  100% {
+    transform: translate(0%, 90%);
+  }
+}
+
+.forsvind {
+  animation-name: forsvind_kf;
+  animation-duration: 0.3s;
+  animation-iteration-count: 1;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+@keyframes forsvind_kf {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}

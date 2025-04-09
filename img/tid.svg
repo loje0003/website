@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="tid_og_point" data-name="tid og point" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 147.53 46.7">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff3ff;
+        stroke: #1b1464;
+        stroke-linecap: round;
+        stroke-miterlimit: 10;
+        stroke-width: 3px;
+      }
+    </style>
+  </defs>
+  <rect class="cls-1" x="1.5" y="1.5" width="144.53" height="43.7" rx="12" ry="12"/>
+</svg>

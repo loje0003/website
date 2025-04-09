@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spil</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="layout.css">
+
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Forside</a></li>
+                <li><a href="spil.html">Spil</a></li>
+                <li><a href="grafik.html">Grafik</a></li>
+                <li><a href="assets.html">Assets</a></li>
+                <li><a href="teknik.html">Teknik</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div id="screen">
+            <div id="game">
+                <div id="game_background"></div>
+                <div id="game_elements">
+                    <div id="frikadelle1_container">
+                        <div id="frikadelle1_sprite"></div>
+                    </div>
+                    <div id="BMO1_container">
+                        <div id="BMO1_sprite"></div>
+                    </div>
+                </div>
+
+                <div id="game_ui">
+                    <div id="score_board">
+                        <div id="points">0</div>
+                    </div>
+                    <div id="life_board">
+                        <div id="liv">3</div>
+                    </div>
+                    <div id="time_board"></div>
+                </div>
+            </div>
+            <div id="start"></div>
+            <div id="regler"></div>
+            <div id="game_over"></div>
+            <div id="level_complete"></div>
+
+        </div>
+    </main>
+    <script src="spil.js"></script>
+</body>
+
+</html>
