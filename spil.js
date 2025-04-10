@@ -26,9 +26,11 @@ function StartSpil() {
   document.querySelector("#liv").textContent = liv;
   //Start timer -animation
   //Random position og random delay
+  document.querySelector("#frikadelle1_container").classList.add("pos" + nyRand(6), "delay" + nyRand(6));
+  document.querySelector("#BMO1_container").classList.add("pos" + nyRand(6), "delay" + nyRand(6));
   //Start fald -animationer på elementer
-  document.querySelector("#frikadelle1_container").classList.add("fald", "pos1");
-  document.querySelector("#BMO1_container").classList.add("fald", "pos2");
+  document.querySelector("#frikadelle1_container").classList.add("fald");
+  document.querySelector("#BMO1_container").classList.add("fald");
 
   //klik på frikadelle
   document.querySelector("#frikadelle1_sprite").addEventListener("mousedown", clickFrikadelle);
@@ -58,12 +60,12 @@ function clickFrikadelle() {
 
 function frikadelleClickReset() {
   //vis element igen
-  //ny random position
-
-  //genstart fald animation
   document.querySelector("#frikadelle1_container").classList = "";
   document.querySelector("#frikadelle1_sprite").classList = "";
   document.querySelector("#frikadelle1_container").offsetLeft;
+  //ny random position
+  document.querySelector("#frikadelle1_container").classList.add("pos" + nyRand(6), "delay" + nyRand(6));
+  //genstart fald animation
   document.querySelector("#frikadelle1_container").classList.add("fald");
 }
 
@@ -73,8 +75,11 @@ function frikadelleFaldkReset() {
   //skriv point ud
   document.querySelector("#points").textContent = points;
   //vis element igen
+  document.querySelector("#frikadelle1_container").classList = "";
+  document.querySelector("#frikadelle1_sprite").classList = "";
+  document.querySelector("#frikadelle1_container").offsetLeft;
   //ny random position
-  document.querySelector("#frikadelle1_container").classList.add("pos3");
+  document.querySelector("#frikadelle1_container").classList.add("pos" + nyRand(6), "delay" + nyRand(6));
   //genstart fald animation
   document.querySelector("#frikadelle1_container").classList.add("fald");
 }
@@ -85,8 +90,11 @@ function clickBmo() {
   //skriv liv ud
   document.querySelector("#liv").textContent = liv;
   //afspil lyd bad
-  //bmoForsvind -animation færdig
+  //Start bmoForsvind -animation
   document.querySelector("#BMO1_sprite").classList.add("forsvind");
+  //bmoForsvind -animation færdig
+  document.querySelector("#BMO1_container").addEventListener("animationend", bmoClickReset);
+
   //ingen liv tilbage
 }
 
@@ -96,7 +104,7 @@ function bmoReset() {
   document.querySelector("#BMO1_container").offsetLeft;
   //vis element igen
   //ny random position
-  document.querySelector("#BMO1_container").classList.add("pos1");
+  document.querySelector("#BMO1_container").classList.add("pos" + nyRand(6), "delay" + nyRand(6));
   //genstart fald animation
   document.querySelector("#BMO1_container").classList.add("fald");
 }
@@ -117,4 +125,8 @@ function gameOver() {
 function levelComplete() {
   //vis levelcomplete skærm
   //klik på spil_igen
+}
+
+function nyRand(max) {
+  return Math.floor(Math.random() * max) + 1;
 }
