@@ -1,5 +1,10 @@
 window.addEventListener("load", sidenVises);
 
+//Variabel der viser hvor lang tid der er igen...
+let tid;
+//Variabel som indeholder timeren (så vi senere kan slette den)
+let minTimer;
+
 function sidenVises() {
   console.log("sidenVises");
   //skjul andre skærme
@@ -21,10 +26,23 @@ function StartSpil() {
   //nulstil point og lyd
   points = 0;
   liv = 3;
+  document.querySelector("#liv1").classList.remove("gray");
+  document.querySelector("#liv2").classList.remove("gray");
+  document.querySelector("#liv3").classList.remove("gray");
+
   //skriv point og liv ud
   document.querySelector("#points").textContent = points;
-  document.querySelector("#liv").textContent = liv;
+
   //Start timer -animation
+  //Sætter start-tiden til 10 sekunder og udskriver tiden
+  tid = 60;
+  document.querySelector("#vis_tid").textContent = tid;
+
+  //skjuler genstart knappen
+
+  //Går til funktionen startTimer
+  startTimer();
+
   //Random position og random delay
   document.querySelector("#frikadelle1_container").classList.add("pos" + nyRand(6), "delay" + nyRand(6));
   document.querySelector("#BMO1_container").classList.add("pos" + nyRand(6), "delay" + nyRand(6));
@@ -86,14 +104,15 @@ function frikadelleFaldkReset() {
 
 function clickBmo() {
   //mist et liv
-  liv--;
+
   //skriv liv ud
-  document.querySelector("#liv").textContent = liv;
+  document.querySelector("#liv" + liv).classList.add("gray");
+  liv--;
   //afspil lyd bad
   //Start bmoForsvind -animation
   document.querySelector("#BMO1_sprite").classList.add("forsvind");
   //bmoForsvind -animation færdig
-  document.querySelector("#BMO1_container").addEventListener("animationend", bmoClickReset);
+  document.querySelector("#BMO1_container").addEventListener("animationend", bmoReset);
 
   //ingen liv tilbage
 }
@@ -108,8 +127,35 @@ function bmoReset() {
   //genstart fald animation
   document.querySelector("#BMO1_container").classList.add("fald");
 }
+function startTimer() {
+  console.log("startTimer");
+
+  //Hvis der er tid tilbage, startes timeren som kalder funktionen udskrivTid() efter 1 sekund
+  if (tid > 0) {
+    minTimer = setTimeout(udskrivTid, 1000);
+  }
+}
+function udskrivTid() {
+  console.log("udskrivTid");
+
+  //Trækker 1 fra samlet tid (nedskriver tiden med 1 sekund)
+  tid--;
+  console.log("tid: " + tid);
+
+  //Udskriver tiden til #vis_tid
+  document.querySelector("#vis_tid").textContent = tid;
+
+  //Hvis der er mere tid, sættes en ny timer i gang
+  //Hvis der ikke er mere tid, så stoppes spillet
+  if (tid > 0) {
+    startTimer();
+  } else {
+    stopSpillet();
+  }
+}
 
 function stopSpillet() {
+  console.log("stopSpillet");
   //fjern alle animationer
   //fjern alle eventListerner-ere
   //ingen liv tilbage
@@ -118,7 +164,7 @@ function stopSpillet() {
 }
 
 function gameOver() {
-  //vis gameover tekst
+  //vis gameover skærm
   //klik på spil_igen
 }
 

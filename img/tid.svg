@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="tid_og_point" data-name="tid og point" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 147.53 46.7">
+<svg id="tid_og_point" data-name="tid og point" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 146.22 46.7">
   <defs>
     <style>
       .cls-1 {
+        fill: #1b1464;
+      }
+
+      .cls-2 {
         fill: #fff3ff;
         stroke: #1b1464;
         stroke-linecap: round;
@@ -11,5 +15,11 @@
       }
     </style>
   </defs>
-  <rect class="cls-1" x="1.5" y="1.5" width="144.53" height="43.7" rx="12" ry="12"/>
+  <rect class="cls-2" x="1.5" y="1.5" width="143.22" height="43.7" rx="12" ry="12"/>
+  <g>
+    <path class="cls-1" d="M20.26,15.18h-3.24v-1.97h8.6v1.97h-3.22v18.06h-2.13V15.18Z"/>
+    <path class="cls-1" d="M29.24,13.21v20.04h-2.13V13.21h2.13Z"/>
+    <path class="cls-1" d="M32.21,13.21h3.64c4.33,0,4.88,2.68,4.88,5.86v7.91c0,3.08-.47,6.27-5.01,6.27h-3.5V13.21ZM34.34,31.4h1.21c2.43,0,2.99-1.37,2.99-4v-8.59c0-2.32-.41-3.74-2.97-3.74h-1.23v16.32Z"/>
+    <path class="cls-1" d="M43.29,22.81v-4.14h2v4.14h-2ZM43.29,33.25v-4.14h2v4.14h-2Z"/>
+  </g>
 </svg>

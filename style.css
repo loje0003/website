@@ -81,36 +81,60 @@ body {
 }
 #score_board {
   position: absolute;
-  bottom: 50%;
+  top: 3%;
   right: 2%;
   aspect-ratio: 105/270;
-  width: 10%;
+  width: 8%;
   background-image: url(img/point.svg);
   background-size: 100%;
   background-repeat: no-repeat;
 }
 #points {
-  font-family: "Bebas Neue", sans-serif;
+  font-family: "Roboto Condensed", sans-serif;
   color: #1b1464;
-  font-size: x-large;
-  margin-top: 5.5%;
-  margin-left: 75%;
+  font-size: 1.3rem;
+  font-weight: 350;
+  margin-top: 0.4rem;
+  margin-left: 4rem;
 }
+
 #life_board {
   position: absolute;
   bottom: 80%;
-  left: 95%;
-  aspect-ratio: 150/150;
-  width: 2%;
-  height: 10%;
+  left: 9.5%;
+  width: 10%;
+  display: flex;
+  gap: 5%;
+}
+
+#liv1,
+#liv2,
+#liv3 {
+  width: 25%;
+  aspect-ratio: 160/210;
   background-image: url(img/liv.svg);
+  background-size: cover;
+}
+.gray {
+  filter: grayscale(70%);
+}
+#time_board {
+  position: absolute;
+  bottom: 55.5%;
+  right: 2%;
+  aspect-ratio: 105/270;
+  width: 8%;
+  background-image: url(img/tid.svg);
   background-size: 100%;
   background-repeat: no-repeat;
 }
-#liv {
-  font-family: "Bebas Neue", sans-serif;
+#vis_tid {
+  font-family: "Roboto Condensed", sans-serif;
   color: #1b1464;
-  font-size: x-large;
+  font-size: 1.3rem;
+  font-weight: 350;
+  margin-top: 4%;
+  margin-left: 65%;
 }
 
 #frikadelle1_container {
