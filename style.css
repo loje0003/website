@@ -170,6 +170,18 @@ body {
 
   animation-fill-mode: both;
 }
+.speed1 {
+  animation-duration: 3s;
+}
+.speed2 {
+  animation-duration: 2s;
+}
+.speed3 {
+  animation-duration: 1.5s;
+}
+.speed4 {
+  animation-duration: 1s;
+}
 
 @keyframes fald_kf {
   0% {

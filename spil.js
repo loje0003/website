@@ -1,9 +1,11 @@
 window.addEventListener("load", sidenVises);
 
-//Variabel der viser hvor lang tid der er igen...
 let tid;
-//Variabel som indeholder timeren (så vi senere kan slette den)
 let minTimer;
+let speed;
+
+const frikadelle1 = document.querySelector("#frikadelle1_container");
+const BMO1 = document.querySelector("#BMO1_container");
 
 function sidenVises() {
   console.log("sidenVises");
@@ -23,9 +25,11 @@ function ForklaringVises() {
 function StartSpil() {
   console.log("StartSpil");
   //skjul andre skærme
-  //nulstil point og lyd
+  //nulstil point, liv, speed og lyd
   points = 0;
   liv = 3;
+  speed = "speed1";
+
   document.querySelector("#liv1").classList.remove("gray");
   document.querySelector("#liv2").classList.remove("gray");
   document.querySelector("#liv3").classList.remove("gray");
@@ -44,23 +48,23 @@ function StartSpil() {
   startTimer();
 
   //Random position og random delay
-  document.querySelector("#frikadelle1_container").classList.add("pos" + nyRand(6), "delay" + nyRand(6));
-  document.querySelector("#BMO1_container").classList.add("pos" + nyRand(6), "delay" + nyRand(6));
+  frikadelle1.classList.add("pos" + nyRand(6), "delay" + nyRand(6));
+  BMO1.classList.add("pos" + nyRand(6), "delay" + nyRand(6));
   //Start fald -animationer på elementer
-  document.querySelector("#frikadelle1_container").classList.add("fald");
-  document.querySelector("#BMO1_container").classList.add("fald");
+  frikadelle1.classList.add("fald", speed);
+  BMO1.classList.add("fald", speed);
 
   //klik på frikadelle
-  document.querySelector("#frikadelle1_sprite").addEventListener("mousedown", clickFrikadelle);
+  frikadelle1.firstElementChild.addEventListener("mousedown", clickFrikadelle);
 
   //frikadelle_fald-animation kørt en gang
-  document.querySelector("#frikadelle1_container").addEventListener("animationiteration", frikadelleClickReset);
-  document.querySelector("#frikadelle1_container").addEventListener("animationiteration", frikadelleFaldkReset);
+  frikadelle1.addEventListener("animationiteration", frikadelleClickReset);
+  frikadelle1.addEventListener("animationiteration", frikadelleFaldkReset);
 
   //klik på bmo
-  document.querySelector("#BMO1_sprite").addEventListener("mousedown", clickBmo);
+  BMO1.firstElementChild.addEventListener("mousedown", clickBmo);
   //bmo_fald-animation kørt en gang
-  document.querySelector("#BMO1_container").addEventListener("animationiteration", bmoReset);
+  BMO1.addEventListener("animationiteration", bmoReset);
   //timer-animation færdig
 }
 
@@ -69,22 +73,34 @@ function clickFrikadelle() {
   points++;
   //skriv point ud
   document.querySelector("#points").textContent = points;
+
+  //hvis der er 4 point så skal speed gå hurtigere
+  if (points >= 18) {
+    speed = "speed4";
+    console.log("speed er på " + speed);
+  } else if (points >= 12) {
+    speed = "speed3";
+    console.log("speed er på " + speed);
+  } else if (points >= 6) {
+    speed = "speed2";
+    console.log("speed er på " + speed);
+  }
   //Afspil lyd good
   //Start frikadelleForsvind -animation
-  document.querySelector("#frikadelle1_sprite").classList.add("forsvind");
+  frikadelle1.firstElementChild.classList.add("forsvind");
   //frikadelleForsvind -animation færdig
-  document.querySelector("#frikadelle1_container").addEventListener("animationend", frikadelleClickReset);
+  frikadelle1.addEventListener("animationend", frikadelleClickReset);
 }
 
 function frikadelleClickReset() {
   //vis element igen
-  document.querySelector("#frikadelle1_container").classList = "";
-  document.querySelector("#frikadelle1_sprite").classList = "";
-  document.querySelector("#frikadelle1_container").offsetLeft;
+  frikadelle1.classList = "";
+  frikadelle1.firstElementChild.classList = "";
+  frikadelle1.offsetLeft;
   //ny random position
-  document.querySelector("#frikadelle1_container").classList.add("pos" + nyRand(6), "delay" + nyRand(6));
+  frikadelle1.classList.add("pos" + nyRand(6), "delay" + nyRand(6));
   //genstart fald animation
-  document.querySelector("#frikadelle1_container").classList.add("fald");
+  frikadelle1.classList.add("fald", speed);
 }
 
 function frikadelleFaldkReset() {
@@ -93,39 +109,42 @@ function frikadelleFaldkReset() {
   //skriv point ud
   document.querySelector("#points").textContent = points;
   //vis element igen
-  document.querySelector("#frikadelle1_container").classList = "";
-  document.querySelector("#frikadelle1_sprite").classList = "";
-  document.querySelector("#frikadelle1_container").offsetLeft;
+  frikadelle1.classList = "";
+  frikadelle1.firstElementChild.classList = "";
+  frikadelle1.offsetLeft;
   //ny random position
-  document.querySelector("#frikadelle1_container").classList.add("pos" + nyRand(6), "delay" + nyRand(6));
+  frikadelle1.classList.add("pos" + nyRand(6), "delay" + nyRand(6));
   //genstart fald animation
-  document.querySelector("#frikadelle1_container").classList.add("fald");
+  frikadelle1.classList.add("fald", speed);
 }
 
 function clickBmo() {
   //mist et liv
-
   //skriv liv ud
   document.querySelector("#liv" + liv).classList.add("gray");
   liv--;
   //afspil lyd bad
   //Start bmoForsvind -animation
-  document.querySelector("#BMO1_sprite").classList.add("forsvind");
+  BMO1.firstElementChild.classList.add("forsvind");
   //bmoForsvind -animation færdig
-  document.querySelector("#BMO1_container").addEventListener("animationend", bmoReset);
+  BMO1.addEventListener("animationend", bmoReset);
 
   //ingen liv tilbage
+  if (liv == 0) {
+    console.log("der er 0 liv tilbage");
+    stopSpillet();
+  }
 }
 
 function bmoReset() {
-  document.querySelector("#BMO1_container").classList = "";
-  document.querySelector("#BMO1_sprite").classList = "";
-  document.querySelector("#BMO1_container").offsetLeft;
+  BMO1.classList = "";
+  BMO1.firstElementChild.classList = "";
+  BMO1.offsetLeft;
   //vis element igen
   //ny random position
-  document.querySelector("#BMO1_container").classList.add("pos" + nyRand(6), "delay" + nyRand(6));
+  BMO1.classList.add("pos" + nyRand(6), "delay" + nyRand(6));
   //genstart fald animation
-  document.querySelector("#BMO1_container").classList.add("fald");
+  BMO1.classList.add("fald", speed);
 }
 function startTimer() {
   console.log("startTimer");
@@ -157,18 +176,44 @@ function udskrivTid() {
 function stopSpillet() {
   console.log("stopSpillet");
   //fjern alle animationer
+  frikadelle1.classList = "";
+  frikadelle1.firstElementChild.classList = "";
+
+  BMO1.classList = "";
+  BMO1.firstElementChild.classList = "";
   //fjern alle eventListerner-ere
+  frikadelle1.firstElementChild.removeEventListener("mousedown", clickFrikadelle);
+  frikadelle1.removeEventListener("animationiteration", frikadelleClickReset);
+  frikadelle1.removeEventListener("animationiteration", frikadelleFaldkReset);
+  frikadelle1.removeEventListener("animationend", frikadelleClickReset);
+
+  BMO1.firstElementChild.removeEventListener("mousedown", clickBmo);
+  BMO1.removeEventListener("animationiteration", bmoReset);
+  BMO1.removeEventListener("animationend", bmoReset);
+
+  //timer-animation færdig
+  clearTimeout(minTimer);
+
   //ingen liv tilbage
   //under 10 point
   //over eller lig med 10 point
+  if (liv <= 0) {
+    gameOver();
+  } else if (points >= 10) {
+    levelComplete();
+  } else {
+    gameOver();
+  }
 }
 
 function gameOver() {
+  console.log(gameOver);
   //vis gameover skærm
   //klik på spil_igen
 }
 
 function levelComplete() {
+  console.log(levelComplete);
   //vis levelcomplete skærm
   //klik på spil_igen
 }
