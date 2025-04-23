@@ -10,6 +10,10 @@
   aspect-ratio: 16/9;
 }
 
+.hide {
+  display: none;
+}
+
 #start {
   width: 100%;
   height: 100%;
@@ -18,7 +22,22 @@
   left: 0;
   background-image: url(img/start_baggrund.svg);
   background-size: cover;
-  display: none;
+}
+
+#start_knap {
+  position: absolute;
+  top: 54%;
+  left: 47%;
+  width: 25%;
+  background-image: url(img/start_knap.svg);
+  cursor: pointer;
+  aspect-ratio: 300/92;
+
+  animation-name: pulse_kf;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  animation-direction: alternate;
 }
 
 #regler {
@@ -29,8 +48,29 @@
   left: 0;
   background-image: url(img/regler.svg);
   background-size: cover;
-  display: none;
 }
+
+#spil_knap {
+  position: absolute;
+  top: 76%;
+  left: 72%;
+  width: 25%;
+  background-image: url(img/spil_knap.svg);
+  cursor: pointer;
+
+  animation-name: pulse_kf;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  animation-direction: alternate;
+}
+
+@keyframes pulse_kf {
+  100% {
+    scale: 1.1;
+  }
+}
+
 #game_background {
   width: 100%;
   height: 100%;
@@ -49,7 +89,6 @@
   left: 0;
   background-image: url(img/tabt.svg);
   background-size: cover;
-  display: none;
 }
 #level_complete {
   width: 100%;
@@ -59,7 +98,22 @@
   left: 0;
   background-image: url(img/vundet.svg);
   background-size: cover;
-  display: none;
+}
+
+#spil_igen_knap1,
+#spil_igen_knap2 {
+  position: absolute;
+  top: 76%;
+  left: 71%;
+  width: 25%;
+  background-image: url(img/spil_igen_knap.svg);
+  cursor: pointer;
+
+  animation-name: pulse_kf;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  animation-direction: alternate;
 }
 
 #game_elements {
@@ -84,7 +138,7 @@ body {
   top: 3%;
   right: 2%;
   aspect-ratio: 105/270;
-  width: 8%;
+  width: 10%;
   background-image: url(img/point.svg);
   background-size: 100%;
   background-repeat: no-repeat;
@@ -92,10 +146,11 @@ body {
 #points {
   font-family: "Roboto Condensed", sans-serif;
   color: #1b1464;
-  font-size: 1.3rem;
-  font-weight: 350;
-  margin-top: 0.4rem;
-  margin-left: 4rem;
+  font-size: 1.9cqw;
+  font-weight: 400;
+  top: 2%;
+  left: 60%;
+  position: absolute;
 }
 
 #life_board {
@@ -120,21 +175,22 @@ body {
 }
 #time_board {
   position: absolute;
-  bottom: 55.5%;
+  bottom: 45%;
   right: 2%;
   aspect-ratio: 105/270;
-  width: 8%;
+  width: 10%;
   background-image: url(img/tid.svg);
   background-size: 100%;
   background-repeat: no-repeat;
 }
 #vis_tid {
+  position: absolute;
   font-family: "Roboto Condensed", sans-serif;
   color: #1b1464;
-  font-size: 1.3rem;
-  font-weight: 350;
-  margin-top: 4%;
-  margin-left: 65%;
+  font-size: 1.9cqw;
+  font-weight: 400;
+  top: 2%;
+  left: 60%;
 }
 
 #frikadelle1_container {

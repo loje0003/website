@@ -10,21 +10,34 @@ const BMO1 = document.querySelector("#BMO1_container");
 function sidenVises() {
   console.log("sidenVises");
   //skjul andre skærme
+  document.querySelector("#regler").classList.add("hide");
+  document.querySelector("#game_over").classList.add("hide");
+  document.querySelector("#level_complete").classList.add("hide");
   //vis start skærm
+  document.querySelector("#start").classList.remove("hide");
   //klik på startknap
-  StartSpil();
+  document.querySelector("#start_knap").addEventListener("click", ForklaringVises);
 }
 
 function ForklaringVises() {
   console.log("ForklaringVises");
   //skjul andre skærme
+  document.querySelector("#start").classList.add("hide");
+  document.querySelector("#game_over").classList.add("hide");
+  document.querySelector("#level_complete").classList.add("hide");
   //vis skærm med regler
+  document.querySelector("#regler").classList.remove("hide");
   //klik på spilknap
+  document.querySelector("#spil_knap").addEventListener("click", StartSpil);
 }
 
 function StartSpil() {
   console.log("StartSpil");
   //skjul andre skærme
+  document.querySelector("#start").classList.add("hide");
+  document.querySelector("#game_over").classList.add("hide");
+  document.querySelector("#level_complete").classList.add("hide");
+  document.querySelector("#regler").classList.add("hide");
   //nulstil point, liv, speed og lyd
   points = 0;
   liv = 3;
@@ -86,6 +99,20 @@ function clickFrikadelle() {
     console.log("speed er på " + speed);
   }
   //Afspil lyd good
+
+  if (Math.random() < 0.33) {
+    document.querySelector("#god_01").volume = 0.5;
+    document.querySelector("#god_01").currentTime = 0;
+    document.querySelector("#god_01").play();
+  } else if (Math.random() < 0.66) {
+    document.querySelector("#god_02").volume = 0.5;
+    document.querySelector("#god_02").currentTime = 0;
+    document.querySelector("#god_02").play();
+  } else {
+    document.querySelector("#god_03").volume = 0.5;
+    document.querySelector("#god_03").currentTime = 0;
+    document.querySelector("#god_03").play();
+  }
   //Start frikadelleForsvind -animation
   frikadelle1.firstElementChild.classList.add("forsvind");
   //frikadelleForsvind -animation færdig
@@ -124,6 +151,15 @@ function clickBmo() {
   document.querySelector("#liv" + liv).classList.add("gray");
   liv--;
   //afspil lyd bad
+  if (Math.random() < 0.33) {
+    document.querySelector("#bad_01").volume = 0.5;
+    document.querySelector("#bad_01").currentTime = 0;
+    document.querySelector("#bad_01").play();
+  } else {
+    document.querySelector("#bad_02").volume = 0.5;
+    document.querySelector("#bad_02").currentTime = 0;
+    document.querySelector("#bad_02").play();
+  }
   //Start bmoForsvind -animation
   BMO1.firstElementChild.classList.add("forsvind");
   //bmoForsvind -animation færdig
@@ -207,15 +243,19 @@ function stopSpillet() {
 }
 
 function gameOver() {
-  console.log(gameOver);
+  console.log("gameOver");
   //vis gameover skærm
+  document.querySelector("#game_over").classList.remove("hide");
   //klik på spil_igen
+  document.querySelector("#spil_igen_knap1").addEventListener("click", StartSpil);
 }
 
 function levelComplete() {
-  console.log(levelComplete);
+  console.log("levelComplete");
   //vis levelcomplete skærm
+  document.querySelector("#level_complete").classList.remove("hide");
   //klik på spil_igen
+  document.querySelector("#spil_igen_knap2").addEventListener("click", StartSpil);
 }
 
 function nyRand(max) {
